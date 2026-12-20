@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="application-name" content="AU画布" />
+    <meta name="theme-color" content="#f4f6f8" />
+    <title>项目库 · AU画布</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="canvas.css" />
+    <link rel="stylesheet" href="detail-flow.css" />
+    <script src="detail-flow.js" defer></script>
+    <link rel="stylesheet" href="node-menus.css" />
+    <link rel="stylesheet" href="canvas-node-types.css" />
+    <link rel="stylesheet" href="image-node.css" />
+    <link rel="stylesheet" href="production-nodes.css" />
+    <link rel="stylesheet" href="project-home.css" />
+    <link rel="stylesheet" href="import-view.css" />
+    <script src="project-media.js" defer></script>
+    <script src="project-convert.js" defer></script>
+    <script src="import-view.js" defer></script>
+    <script src="project-store.js" defer></script>
+    <script src="project-home.js" defer></script>
+    <script src="canvas-links.js" defer></script>
+    <script src="image-node.js" defer></script>
+    <script src="proof-node.js" defer></script>
+    <script src="canvas-node-types.js" defer></script>
+    <script src="node-menus.js" defer></script>
+    <script src="canvas.js" defer></script>
+  </head>
+  <body>
+    <div id="project-home"><p class="library-loading" role="status">正在打开项目库…</p></div>
+    <div id="project-editor" hidden>
+      <header class="appbar">
+        <button id="return-projects" aria-label="返回项目库" title="返回项目库">
+          <i data-icon="folder"></i><span>项目库</span>
+        </button>
+        <div class="identity"><span class="mark" data-icon="brand"></span><strong>AU画布</strong></div>
+        <span class="divider"></span>
+        <div class="project-title">电商详情</div>
+        <span id="save-status" role="status">正在打开</span>
+        <div class="bar-actions">
+          <button id="open-detail-studio" aria-label="分屏工作台" title="打开首两屏、审稿与长图导出" disabled>
+            <i data-icon="image"></i><span>分屏工作台</span>
+          </button>
+          <button id="settings" aria-label="模型设置">
+            <i data-icon="sliders"></i><span>模型设置</span>
+          </button>
+          <button id="file-menu" aria-label="工作流" aria-haspopup="menu">
+            <i data-icon="folder"></i><span>工作流</span><i data-icon="chevron"></i>
+          </button>
+        </div>
+      </header>
+      <main id="board" tabindex="0" aria-label="电商详情节点画布">
+        <div id="world">
+          <svg id="wires" aria-label="节点连线"></svg>
+          <div id="cards"></div>
+          <div id="selection-zone" hidden>
+            <div class="selection-tools" role="toolbar" aria-label="选区操作">
+              <span id="selection-count"></span>
+              <button id="selection-focus">聚焦</button><button id="selection-copy">创建副本</button>
+              <button id="selection-group">打组</button>
+            </div>
+            <button
+              class="port in"
+              data-side="in"
+              aria-label="选区输入端口"
+              title="从此拖动，将同一来源连入多个节点"
+            ></button>
+            <button
+              class="port out"
+              data-side="out"
+              aria-label="选区输出端口"
+              title="从此拖动，将多个节点连入同一目标"
+            ></button>
+          </div>
+          <div id="marquee" hidden></div>
+          <button id="wire-cut" hidden aria-label="剪断连线" title="剪断连线 (Delete Connection)">
+            <i data-icon="cut"></i>
+          </button>
+        </div>
+      </main>
+      <div class="rail" role="toolbar" aria-label="画布工具">
+        <button id="select-tool" class="active" aria-label="选择工具" title="选择工具 (V)">
+          <i data-icon="pointer"></i>
+        </button>
+        <button id="hand-tool" aria-label="抓手工具" title="抓手工具 (H)，按住空格可临时平移">
+          <i data-icon="hand"></i>
+        </button>
+        <span class="rule"></span>
+        <button id="add" aria-label="创建节点" title="创建节点 (A)" aria-haspopup="menu">
+          <i data-icon="plus"></i>
+        </button>
+        <span class="rule"></span>
+        <button id="undo" aria-label="撤销" title="撤销 (⌘/Ctrl Z)"><i data-icon="undo"></i></button>
+        <button id="redo" aria-label="重做" title="重做 (⌘/Ctrl Shift Z)"><i data-icon="redo"></i></button>
+      </div>
+      <div class="board-footer">
+        <div class="zoom-group" role="toolbar" aria-label="视图">
+          <button id="zoom-out" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+          <button id="zoom-pct" title="恢复到 100%">100%</button>
+          <button id="zoom-in" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+          <span class="rule"></span>
+          <button id="fit" title="适应画布 (F)" aria-label="适应画布"><i data-icon="fit"></i></button>
+        </div>
+        <button id="jump" type="button" aria-haspopup="menu">定位节点</button>
+        <span id="feedback-hint">拖动节点边缘的圆点连线</span>
+        <button id="help" class="help-button" title="操作说明" aria-label="操作说明">
+          <i data-icon="help"></i>
+        </button>
+      </div>
+      <div id="pop" role="menu" hidden></div>
+      <dialog id="screen-count">
+        <form id="screen-count-form">
+          <div class="dialog-head">
+            <h2>补充分屏</h2>
+            <button type="button" data-close aria-label="关闭"><i data-icon="x"></i></button>
+          </div>
+          <label
+            >详情页总屏数<input name="total" type="number" min="2" max="24" step="1" value="8" required
+          /></label>
+          <p>缺少的分屏会接到同一个审稿节点。每屏都可以独立生成或导入原图。</p>
+          <div class="dialog-actions">
+            <button type="button" data-close>取消</button
+            ><button type="submit" class="primary">补齐分屏</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="guide">
+        <div class="dialog-head">
+          <h2>画布操作</h2>
+          <button data-close aria-label="关闭"><i data-icon="x"></i></button>
+        </div>
+        <dl class="shortcuts">
+          <dt>移动节点</dt>
+          <dd>拖动节点标题</dd>
+          <dt>三种建节点入口</dt>
+          <dd>左栏 ＋ 按类型选择；双击空白在原地建独立节点；将加号拖到空白，选择后直接建节点并连线。</dd>
+          <dt>普通连线与剪线</dt>
+          <dd>加号可拖到另一端口或卡片上。点连线后，点出现的剪刀。</dd>
+          <dt>Shift 改接</dt>
+          <dd>单选节点，按住 Shift，从已有连线一侧的加号拖到替代节点。Esc 取消。</dd>
+          <dt>选区连线</dt>
+          <dd>
+            Shift 点选节点，或按住 Shift
+            在空白处拖框。从选区右侧加号拖出可多对一；单个节点可接到选区左侧加号，一次连入多个目标。
+          </dd>
+          <dt>节点和选区</dt>
+          <dd>双击节点标题聚焦，Ctrl / ⌘ 加拖动复制。选区工具条可以创建副本或打组。</dd>
+          <dt>平移与缩放</dt>
+          <dd>拖动空白处或按住空格平移，Ctrl / ⌘ 加滚轮缩放，按 F 看全图</dd>
+          <dt>撤销与重做</dt>
+          <dd>⌘ / Ctrl Z，⌘ / Ctrl Shift Z</dd>
+        </dl>
+      </dialog>
+      <dialog id="confirm">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-body"></p>
+        <div class="dialog-actions">
+          <button data-close>取消</button><button id="confirm-ok" class="primary">确定</button>
+        </div>
+      </dialog>
+      <input id="import-file" type="file" accept=".json,application/json" hidden />
+    </div>
+    <dialog id="config">
+      <form id="settings-form">
+        <div class="dialog-head">
+          <h2>模型设置</h2>
+          <button type="button" data-close aria-label="关闭"><i data-icon="x"></i></button>
+        </div>
+        <div class="model-kinds" role="group" aria-label="选择模型用途">
+          <button type="button" data-model-kind="text">文本模型</button>
+          <button type="button" data-model-kind="image">图片模型</button>
+        </div>
+        <div class="provider-row">
+          <button type="button" id="configure-relay" class="provider-primary">一键配置中转站</button>
+          <small id="provider-status" role="status" aria-live="polite">填入中转站 API Key 后，点击即可获取模型。</small>
+        </div>
+        <p id="model-description"></p>
+        <label
+          >服务地址<input
+            name="baseUrl"
+            type="url"
+            placeholder="https://服务地址/v1"
+            autocomplete="off"
+            required
+        /></label>
+        <label
+          >模型名称<div class="model-picker"><input name="model" list="available-models" placeholder="服务商提供的模型 ID" autocomplete="off" required /><datalist id="available-models"></datalist><button type="button" id="fetch-models">获取模型</button></div><small id="model-fetch-status" role="status" aria-live="polite"></small></label>
+        <label
+          >API Key <small>仅本次打开有效</small
+          ><input name="apiKey" type="password" autocomplete="off" placeholder="本地免密服务可留空"
+        /></label>
+        <div class="dialog-actions">
+          <button type="button" data-close>取消</button
+          ><button type="submit" class="primary">保存设置</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

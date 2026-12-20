@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.app/
+desktop/build/
+项目库/
+教程案例/
+2.1.6-原包解析/
+培创画布-2.1.6-备份/

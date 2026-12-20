@@ -1,0 +1,197 @@
+.ct-stack {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.ct-stack .ct-text,
+.ct-stack .ct-input,
+.ct-stack .ct-select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--field);
+  font: inherit;
+}
+.ct-stack .ct-text {
+  resize: vertical;
+  min-height: 66px;
+  line-height: 1.55;
+}
+.ct-stack .ct-text::placeholder,
+.ct-stack .ct-input::placeholder {
+  color: var(--muted);
+}
+.ct-row,
+.ct-setting {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+.ct-row {
+  justify-content: space-between;
+}
+.ct-row > * {
+  min-width: 0;
+}
+.ct-setting {
+  justify-content: space-between;
+  color: var(--muted);
+}
+.ct-setting > span {
+  flex: none;
+  font-size: 11px;
+}
+.ct-setting select {
+  max-width: 73%;
+}
+.ct-stack .ct-caption {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.ct-stack[data-tone] .ct-text {
+  min-height: 88px;
+  border-inline-start: 3px solid var(--note-accent);
+  background: color-mix(in srgb, var(--note-accent) 8%, var(--field));
+}
+.ct-stack[data-tone='gold'] {
+  --note-accent: #ba965d;
+}
+.ct-stack[data-tone='mint'] {
+  --note-accent: #78a894;
+}
+.ct-stack[data-tone='blue'] {
+  --note-accent: #7595b4;
+}
+.ct-stack[data-tone='pink'] {
+  --note-accent: #b68e9e;
+}
+.ct-compare {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 120px;
+  overflow: hidden;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--field);
+  font-size: 12px;
+}
+.ct-compare > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--field);
+}
+.ct-compare-right {
+  clip-path: inset(0 0 0 var(--split));
+}
+.ct-divider {
+  position: absolute;
+  left: var(--split);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px #0003;
+}
+.ct-slider {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: ew-resize;
+}
+.ct-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 110px;
+  overflow: auto;
+}
+.ct-thumbs img {
+  width: 43px;
+  height: 48px;
+  object-fit: contain;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.ct-artboard {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 112px;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+.ct-color {
+  width: 36px;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--field);
+  cursor: pointer;
+}
+.ct-player {
+  width: 100%;
+  max-height: 150px;
+  border-radius: 6px;
+}
+.ct-stack button:focus-visible,
+.ct-stack input:focus-visible,
+.ct-stack select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ct-result-source {
+  display: grid;
+  gap: 5px;
+}
+.ct-result-text {
+  max-height: 110px;
+  margin: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ct-result-image {
+  width: 100%;
+  height: 108px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: var(--field);
+}
+.ct-batch-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.ct-batch-zone {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 68px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: var(--field);
+}
+.ct-batch-zone strong {
+  font-size: 12px;
+  font-weight: 550;
+}
+.ct-batch-zone .ct-thumbs img {
+  width: 30px;
+  height: 35px;
+}
